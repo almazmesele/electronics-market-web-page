@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuit Lab Electronics</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f9fc;
+      color: #182235;
+    }
+
+    .container {
+      width: 1120px;
+      max-width: calc(100% - 40px);
+      margin: 24px auto;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      border: 1px solid #d9dee7;
+      border-radius: 7px;
+      padding: 25px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .brand h1 {
+      color: #173d80;
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .brand p {
+      color: #777f8c;
+      font-size: 11px;
+    }
+
+    .cart-count {
+      background: #193b80;
+      color: white;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Main layout */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 255px;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .products-section {
+      min-width: 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d4d9e1;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 15px;
+      font-weight: 500;
+      color: #314a7d;
+    }
+
+    .items-loaded {
+      font-size: 10px;
+      color: #69727f;
+    }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #d9dee7;
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .product-image {
+      height: 122px;
+      background: #e4e9f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4f5967;
+      font-size: 11px;
+    }
+
+    .product-info {
+      padding: 15px 15px 12px;
+    }
+
+    .category {
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #397ca9;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #172033;
+    }
+
+    .description {
+      font-size: 10.5px;
+      color: #657080;
+      line-height: 1.55;
+      min-height: 48px;
+    }
+
+    .product-bottom {
+      border-top: 1px solid #edf0f4;
+      margin-top: 10px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      color: #284782;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    button {
+      border: none;
+      background: #23458a;
+      color: white;
+      border-radius: 4px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #17356d;
+    }
+
+    /* Cart */
+    .cart {
+      background: white;
+      border: 1px solid #d9dee7;
+      border-radius: 7px;
+      padding: 18px 15px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+    }
+
+    .cart h2 {
+      color: #304a7d;
+      font-size: 16px;
+      font-weight: normal;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #d5dae2;
+      margin-bottom: 15px;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid #e6e9ee;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cart-item-name {
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-item-price {
+      color: #515968;
+      font-size: 10px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .quantity button {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      background: #eef1f5;
+      color: #536070;
+      font-size: 11px;
+    }
+
+    .quantity button:hover {
+      background: #dfe4eb;
+    }
+
+    .quantity span {
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .summary {
+      background: #f9fafc;
+      border: 1px solid #dce1e8;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 5px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #596271;
+      margin-bottom: 13px;
+    }
+
+    .total-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #1d315d;
+    }
+
+    .total-price {
+      color: #304984;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .clear-btn {
+      display: block;
+      margin: 12px 0 0 auto;
+      background: #a92f2b;
+    }
+
+    .clear-btn:hover {
+      background: #842421;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .cart {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        gap: 15px;
+      }
+
+      .cart-count {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <h1>Circuit Lab Electronics</h1>
+        <p>Educational Reference UI &amp; Reactive State Store</p>
+      </div>
+
+      <div class="cart-count">
+        Cart Items: <span id="cartCount">2</span>
+      </div>
+    </header>
+
+    <div class="main">
+
+      <!-- PRODUCTS -->
+      <section class="products-section">
+
+        <div class="section-title">
+          <h2>Available Hardware</h2>
+          <span class="items-loaded">6 Items Loaded</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+      </section>
+
+      <!-- CART -->
+      <aside class="cart">
+
+        <h2>Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="summary">
+          <div class="summary-line">
+            <span>Total Units</span>
+            <span id="totalUnits">2</span>
+          </div>
+
+          <div class="summary-line">
+            <span class="total-label">Total Price</span>
+            <span class="total-price" id="totalPrice">$179.98</span>
+          </div>
+        </div>
+
+        <button class="clear-btn" onclick="clearCart()">
+          Clear Cart
+        </button>
+
+      </aside>
+
+    </div>
+  </div>
+
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        category: "PERIPHERALS",
+        name: "Mechanical Keyboard",
+        description:
+          "Tactile mechanical switches with customizable per-key RGB backlighting.",
+        price: 89.99,
+        image: "Keyboard Image"
+      },
+      {
+        id: 2,
+        category: "PERIPHERALS",
+        name: "Ergonomic Wireless Mouse",
+        description:
+          "Vertical hand-grip posture design reducing wrist strain during long sessions.",
+        price: 49.50,
+        image: "Mouse Image"
+      },
+      {
+        id: 3,
+        category: "MONITORS",
+        name: "4K IPS Display Monitor",
+        description:
+          "27-inch Ultra HD panel with 99% sRGB color accuracy and USB-C power delivery.",
+        price: 329.00,
+        image: "Monitor Image"
+      },
+      {
+        id: 4,
+        category: "AUDIO",
+        name: "Noise-Canceling Headphones",
+        description:
+          "Active ambient noise attenuation with comfortable over-ear cushions.",
+        price: 129.99,
+        image: "Headphones Image"
+      },
+      {
+        id: 5,
+        category: "STORAGE",
+        name: "NVMe M.2 SSD 1TB",
+        description:
+          "High-speed PCIe Gen4 storage with read speeds up to 7000 MB/s.",
+        price: 79.99,
+        image: "SSD Image"
+      },
+      {
+        id: 6,
+        category: "ACCESSORIES",
+        name: "USB-C Desktop Dock",
+        description:
+          "11-in-1 expansion hub featuring dual HDMI, Ethernet, and 100W Pass-Through Power.",
+        price: 119.99,
+        image: "Dock Image"
+      }
+    ];
+
+    // Initial cart state
+    let cart = {
+      1: 2
+    };
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+
+      grid.innerHTML = products.map(product => `
+        <div class="product-card">
+
+          <div class="product-image">
+            ${product.image}
+          </div>
+
+          <div class="product-info">
+
+            <div class="category">
+              ${product.category}
+            </div>
+
+            <h3 class="product-name">
+              ${product.name}
+            </h3>
+
+            <p class="description">
+              ${product.description}
+            </p>
+
+            <div class="product-bottom">
+
+              <span class="price">
+                $${product.price.toFixed(2)}
+              </span>
+
+              <button onclick="addToCart(${product.id})">
+                Add to Cart
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      if (cart[id]) {
+        cart[id]++;
+      } else {
+        cart[id] = 1;
+      }
+
+      renderCart();
+    }
+
+    function increaseQuantity(id) {
+      cart[id]++;
+      renderCart();
+    }
+
+    function decreaseQuantity(id) {
+      cart[id]--;
+
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = {};
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById("cartItems");
+
+      const cartEntries = Object.entries(cart);
+
+      if (cartEntries.length === 0) {
+        cartItems.innerHTML = `
+          <p style="
+            font-size:11px;
+            color:#777;
+            padding:10px 0 15px;
+          ">
+            Your cart is empty.
+          </p>
+        `;
+      } else {
+
+        cartItems.innerHTML = cartEntries.map(([id, quantity]) => {
+
+          const product = products.find(
+            item => item.id === Number(id)
+          );
+
+          const itemTotal = product.price * quantity;
+
+          return `
+            <div class="cart-item">
+
+              <div class="cart-item-name">
+                ${product.name}
+              </div>
+
+              <div class="cart-item-row">
+
+                <div class="cart-item-price">
+                  $${product.price.toFixed(2)}
+                  × ${quantity}
+                  = $${itemTotal.toFixed(2)}
+                </div>
+
+                <div class="quantity">
+
+                  <button
+                    onclick="decreaseQuantity(${product.id})">
+                    −
+                  </button>
+
+                  <span>${quantity}</span>
+
+                  <button
+                    onclick="increaseQuantity(${product.id})">
+                    +
+                  </button>
+
+                </div>
+
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      updateTotals();
+    }
+
+    function updateTotals() {
+
+      let totalUnits = 0;
+      let totalPrice = 0;
+
+      Object.entries(cart).forEach(([id, quantity]) => {
+
+        const product = products.find(
+          item => item.id === Number(id)
+        );
+
+        totalUnits += quantity;
+        totalPrice += product.price * quantity;
+      });
+
+      document.getElementById("cartCount").textContent =
+        totalUnits;
+
+      document.getElementById("totalUnits").textContent =
+        totalUnits;
+
+      document.getElementById("totalPrice").textContent =
+        "$" + totalPrice.toFixed(2);
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+
+</body>
+</html>
